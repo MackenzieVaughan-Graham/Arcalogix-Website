@@ -88,6 +88,41 @@ export async function POST(request: NextRequest) {
       console.error("Arcalogix contact insert failed:", { code: error.code, message: error.message });
       return NextResponse.json({ error: "We couldn't save your enquiry. Please try again." }, { status: 500 });
     }
+    const resendKey = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.CONTACT_EMAIL_FROM?.trim() ||
+      process.env.ABOUT_CONTACT_FROM_EMAIL?.trim() || "Arcalogix Website <website@notifications.arcalogix.com>";
+    if (!resendKey) {
+      console.error("Arcalogix contact notification skipped: RESEND_API_KEY is missing");
+    } else {
+      try {
+        const notification = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from,
+            to: ["sales@arcalogix.com"],
+            reply_to: workEmail,
+            subject: "New Arcalogix website inquiry",
+            text: [
+              `Name: ${fullName}`,
+              `Work email: ${workEmail}`,
+              `Company: ${company}`,
+              ...(role ? [`Role: ${role}`] : []),
+              ...(portfolioSize ? [`Portfolio size: ${portfolioSize}`] : []),
+              `Interest: ${interest}`,
+              ...(message ? ["", "Message:", message] : []),
+            ].join("\n"),
+          }),
+          cache: "no-store",
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!notification.ok) {
+          console.error("Arcalogix contact notification rejected by Resend", { status: notification.status });
+        }
+      } catch {
+        console.error("Arcalogix contact notification could not reach Resend");
+      }
+    }
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("Arcalogix contact handler error:", error instanceof Error ? error.message : error);

@@ -1,0 +1,68 @@
+--- a/.env.example
++++ b/.env.example
+@@ -5,3 +5,8 @@
+ # Optional Cloudflare Turnstile for public contact form
+ NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+ TURNSTILE_SECRET_KEY=
++
++# Website inquiry notifications (server-side Vercel project settings).
++# Reuse the About Us form's Resend key and verified sender, or set a sender override.
++RESEND_API_KEY=
++CONTACT_EMAIL_FROM=
+--- a/app/api/contact/route.ts
++++ b/app/api/contact/route.ts
+@@ -88,6 +88,41 @@
+       console.error("Arcalogix contact insert failed:", { code: error.code, message: error.message });
+       return NextResponse.json({ error: "We couldn't save your enquiry. Please try again." }, { status: 500 });
+     }
++    const resendKey = process.env.RESEND_API_KEY?.trim();
++    const from = process.env.CONTACT_EMAIL_FROM?.trim() ||
++      process.env.ABOUT_CONTACT_FROM_EMAIL?.trim() || "Arcalogix Website <website@notifications.arcalogix.com>";
++    if (!resendKey) {
++      console.error("Arcalogix contact notification skipped: RESEND_API_KEY is missing");
++    } else {
++      try {
++        const notification = await fetch("https://api.resend.com/emails", {
++          method: "POST",
++          headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
++          body: JSON.stringify({
++            from,
++            to: ["sales@arcalogix.com"],
++            reply_to: workEmail,
++            subject: "New Arcalogix website inquiry",
++            text: [
++              `Name: ${fullName}`,
++              `Work email: ${workEmail}`,
++              `Company: ${company}`,
++              ...(role ? [`Role: ${role}`] : []),
++              ...(portfolioSize ? [`Portfolio size: ${portfolioSize}`] : []),
++              `Interest: ${interest}`,
++              ...(message ? ["", "Message:", message] : []),
++            ].join("\n"),
++          }),
++          cache: "no-store",
++          signal: AbortSignal.timeout(5000),
++        });
++        if (!notification.ok) {
++          console.error("Arcalogix contact notification rejected by Resend", { status: notification.status });
++        }
++      } catch {
++        console.error("Arcalogix contact notification could not reach Resend");
++      }
++    }
+     return NextResponse.json({ ok: true }, { status: 201 });
+   } catch (error) {
+     console.error("Arcalogix contact handler error:", error instanceof Error ? error.message : error);
+--- a/app/privacy/page.tsx
++++ b/app/privacy/page.tsx
+@@ -14,8 +14,8 @@
+         your enquiry and discuss potential services.
+       </p>
+       <p>
+-        This starter website stores enquiries in a private Supabase database configured
+-        by the site operator. Access should be restricted to authorized Arcalogix team members.
++        We store portfolio enquiries in a private Supabase database and use Resend to
++        notify the Arcalogix team by email. Only authorized team members should access enquiries.
+         We do not use the enquiry form as an automatic marketing subscription.
+       </p>
+       <p>

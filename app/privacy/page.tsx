@@ -14,8 +14,8 @@ export default function PrivacyPage() {
         your enquiry and discuss potential services.
       </p>
       <p>
-        This starter website stores enquiries in a private Supabase database configured
-        by the site operator. Access should be restricted to authorized Arcalogix team members.
+        We store portfolio enquiries in a private Supabase database and use Resend to
+        notify the Arcalogix team by email. Only authorized team members should access enquiries.
         We do not use the enquiry form as an automatic marketing subscription.
       </p>
       <p>
