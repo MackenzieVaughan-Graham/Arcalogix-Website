@@ -437,10 +437,8 @@ img { max-width: 100%; }
 }
 
 
-/* === Release: full-bleed architectural hero video, seamlessly blended === */
+/* The walkthrough is also the background behind the home page headline. */
 .hero-section { background: #fff; }
-/* The source video is 16:9. Constrain its stage to the headline area instead of
-   stretching it over the entire (much taller) hero + illustrative model card. */
 .hero-video-layer {
   position: absolute;
   z-index: -2;
@@ -451,20 +449,22 @@ img { max-width: 100%; }
   height: clamp(550px, 57vw, 860px);
   pointer-events: none;
   overflow: hidden;
-  background: #fff url('/images/hero-animation-poster.webp') center center / contain no-repeat;
+  background: #fff;
   -webkit-mask-image: radial-gradient(ellipse 68% 63% at 50% 45%, #000 36%, rgba(0,0,0,.83) 64%, transparent 100%);
   mask-image: radial-gradient(ellipse 68% 63% at 50% 45%, #000 36%, rgba(0,0,0,.83) 64%, transparent 100%);
 }
 .hero-backdrop-video {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  opacity: 1;
-  filter: saturate(.94) contrast(1.16) brightness(.90);
+  object-fit: cover;
+  object-position: center;
+  opacity: .24;
+  filter: saturate(.4);
+}
+@keyframes officePan {
+  from { transform: scale(1.06) translateX(-2%); }
+  to { transform: scale(1.10) translateX(2%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-backdrop-video { animation: officePan 20s ease-in-out infinite alternate; }
 }
 .hero-video-wash {
   position: absolute;
@@ -481,7 +481,7 @@ img { max-width: 100%; }
 .hero-inner { z-index: 1; }
 .hero-inner h1 { text-shadow: 0 2px 25px rgba(255,255,255,.9); }
 .hero-lede { text-shadow: 0 1px 10px rgba(255,255,255,.95); }
-/* No video control panel: playback is native, muted, inline, looping. */
+
 
 /* === Platform + Services: scroll-linked crossfade, no sideways slide === */
 .service-story { position: relative; height: 390svh; background: linear-gradient(180deg,#fff 0%,#fbfbfc 50%,#fff 100%); }
@@ -530,11 +530,11 @@ img { max-width: 100%; }
   .service-story-panel .service-price-figure strong { font-size: 45px; }
   .service-story-panel .service-price-figure span { font-size: 14px; }
   .hero-video-layer { top: 16px; width: 160vw; height: 580px; }
-  .hero-backdrop-video { object-position: center center; opacity: 1; }
+
 }
 /* Use a static poster and fully accessible service cards for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-backdrop-video { display: none; }
+  .hero-backdrop-video { animation: none; }
   .service-story { height: auto; padding: 76px 0; }
   .service-story-sticky { position: static; height: auto; display: block; }
   .service-story-grid { display: block; }
@@ -577,7 +577,7 @@ img { max-width: 100%; }
 .simplified-hero .hero-inner h1 { font-size: clamp(58px, 7.35vw, 113px); }
 .simplified-hero .hero-lede { max-width: 850px; margin-top: 30px; }
 .simplified-hero .hero-visual { margin-top: clamp(66px, 6.8vw, 112px); box-shadow: 0 30px 100px rgba(21,21,24,.075), 0 10px 22px rgba(21,21,24,.04); }
-.simplified-hero .hero-main-image img { object-position: center 48%; }
+.simplified-hero .hero-main-image img { object-fit: contain; object-position: center; }
 .simplified-hero .hero-visual-bottomline { font-size: 9px; }
 .simplified-hero { padding-bottom: clamp(70px, 8vw, 125px); }
 .simplified-final-cta { min-height: 490px; background: linear-gradient(180deg,#fff 0%,#f9f9fa 100%); }

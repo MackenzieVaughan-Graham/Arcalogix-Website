@@ -12,8 +12,8 @@ const moments = [
     title: "Start with the building information you have.",
     description: "A floor plan, an existing model or other building information becomes the starting point. We establish the intended use and identify what needs to be checked before the information is reused.",
     deliverable: "A defined source and spatial-data brief",
-    image: "/images/floor-plan.webp",
-    alt: "Existing floor plan used as source information for a machine-readable building model",
+    image: "/sim177/drawing.webp",
+    alt: "Floor plan derived from the office SIM",
   },
   {
     number: "02",
@@ -22,7 +22,7 @@ const moments = [
     title: "Make the geometry a reliable reference.",
     description: "Source drawings and dimensions are reviewed with architectural context. Assumptions and gaps are identified so that the resulting geometry is a useful foundation rather than another disconnected visual.",
     deliverable: "Reviewed building geometry and source assumptions",
-    image: "/images/platform-floorplan.png",
+    image: "/sim177/dimensions.webp",
     alt: "Reviewed architectural floor plan with spatial boundaries and dimensions",
   },
   {
@@ -32,7 +32,7 @@ const moments = [
     title: "Give each space a digital identity.",
     description: "The building is translated into a Spatial Intelligence Model (SIM). Rooms and zones can be organized by identifiers, types, areas and relationships, with available attributes linked to the corresponding spaces.",
     deliverable: "A reusable 3D SIM and structured spatial context",
-    image: "/images/platform-model-shell.png",
+    image: "/sim177/shell.webp",
     alt: "Three-dimensional spatial shell that can support identifiable rooms and spatial relationships",
   },
   {
@@ -42,7 +42,7 @@ const moments = [
     title: "Use spatial intelligence to answer real questions.",
     description: "A structured SIM can support practical applications such as standards-based test fitting, capacity studies and comparisons between properties. These are uses of the shared spatial record—not separate one-off models.",
     deliverable: "Project-specific planning evidence and decision support",
-    image: "/images/platform-furnished-model.png",
+    image: "/sim177/office.webp",
     alt: "Furnished spatial model showing a standards-based planning application of a SIM",
   },
   {
@@ -52,7 +52,7 @@ const moments = [
     title: "Keep the same spatial context through delivery.",
     description: "Instead of starting from scratch for each milestone, the reviewed spatial foundation can inform architectural design and documentation as the project develops, subject to the required professional review.",
     deliverable: "A spatial reference that carries forward into design",
-    image: "/images/drawing-workflow.webp",
+    image: "/sim177/export.webp",
     alt: "Architectural drawing workflow developed using the same spatial foundation",
   },
   {
@@ -62,7 +62,7 @@ const moments = [
     title: "Bring other systems into spatial context.",
     description: "Where suitable data is available, a hosted SIM can provide the location reference for information from sensors, assets, maintenance, energy and other enterprise systems. Integrations are software-agnostic and scoped for each project.",
     deliverable: "A foundation for connected operations and digital twins",
-    image: "/images/common-foundation-model.png",
+    image: "/sim177/office.webp",
     alt: "Illustrative SIM with spatial overlays for occupancy, assets, environment and maintenance",
     kind: "operations",
   },
@@ -73,7 +73,7 @@ const moments = [
     title: "Make the information useful across locations.",
     description: "Consistent identities and attributes make it possible to organize information across spaces, buildings and regions. A connected portfolio supports more comparable decisions as locations and data sources are added.",
     deliverable: "Reusable spatial intelligence across the portfolio",
-    image: "/images/portfolio-model.webp",
+    image: "/sim177/overview.webp",
     alt: "Spatial models supporting connected information across a building portfolio",
   },
 ] as const;
@@ -82,14 +82,14 @@ function OperationsScene({ decorative = false }: { decorative?: boolean }) {
   return (
     <>
       <Image
-        src="/images/common-foundation-model.png"
+        src="/sim177/office.webp"
         alt={decorative ? "" : "Illustrative 3D SIM with occupancy, asset, environmental and maintenance overlays"}
         fill
         sizes="(max-width: 900px) 100vw, 52vw"
         className={styles.operationsModel}
       />
-      <div className={styles.operationsLabel}><i /> LIVE SIM <span>ILLUSTRATIVE</span></div>
-      <div className={`${styles.dataOverlay} ${styles.dataOverlayOccupancy}`}><small>OCCUPANCY</small><strong>Live zone signals</strong><span><i style={{ width: "68%" }} /></span></div>
+      <div className={styles.operationsLabel}><i /> OFFICE SIM <span>EXAMPLE DATA</span></div>
+      <div className={`${styles.dataOverlay} ${styles.dataOverlayOccupancy}`}><small>OCCUPANCY</small><strong>Zone signals</strong><span><i style={{ width: "68%" }} /></span></div>
       <div className={`${styles.dataOverlay} ${styles.dataOverlayAssets}`}><small>ASSET REGISTER</small><strong>Linked equipment</strong><span><i style={{ width: "84%" }} /></span></div>
       <div className={`${styles.dataOverlay} ${styles.dataOverlayEnvironment}`}><small>ENVIRONMENT</small><strong>Sensor data</strong><span><i style={{ width: "56%" }} /></span></div>
       <div className={`${styles.dataOverlay} ${styles.dataOverlayMaintenance}`}><small>MAINTENANCE</small><strong>Service history</strong><span><i style={{ width: "76%" }} /></span></div>

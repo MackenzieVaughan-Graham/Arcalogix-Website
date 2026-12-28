@@ -14,9 +14,9 @@ const description = "Explore a 3D workplace, review building systems and see how
 export const metadata: Metadata = { title, description, openGraph: { title, description, type: "website" } };
 
 const files = [
-  ["GLB", "Studio-04.glb", "3D office model", "Inspect the furniture, partitions and HVAC layout in a 3D viewer."],
-  ["PDF", "Studio-04-plan.pdf", "Furniture plan", "Review sheet A–101 with a numbered plan and seat counts."],
-  ["CSV", "Studio-04-spaces.csv", "Space schedule", "Compare areas, seating and example sensor readings in a spreadsheet."],
+  ["WEBP", "office.webp", "3D office view", "See the full floor, including both elevator cores and the furnished work areas."],
+  ["PDF", "office-plan.pdf", "Furniture plan", "Use sheet A–101 to locate the six numbered zones on the floor."],
+  ["CSV", "example-readings.csv", "Example readings", "Compare simulated occupancy, temperature and humidity across the same six zones."],
 ];
 
 const guide = [
@@ -53,7 +53,7 @@ export default function AxSuitePage() {
           <p className="eyebrow">01 / THE WORKSPACES</p>
           <div>
             <h2 id="workflow-title">One office.<br /><span>Four workspaces.</span></h2>
-            <p>Can a team of 14 fit here and still have room to meet? Follow Studio 04 from its first walls to a plan the team can review.</p>
+            <p>Follow the office in the interactive model from floor plan to furniture layout, then walk the aisle, inspect the ductwork and share a drawing.</p>
           </div>
         </div>
         <WorkspaceTour />
@@ -64,13 +64,13 @@ export default function AxSuitePage() {
           <div className={sim.scrollIntro} data-scroll-reveal>
             <p className="eyebrow">02 / IoT + SPACE MANAGEMENT</p>
             <div>
-              <h2 id="operations-title">How is each room<br /><span>being used?</span></h2>
-              <p>Arcalogix can link sensor readings to model locations through AWS IoT Core. Select a numbered space to compare its planned seating with an example occupancy snapshot.</p>
+              <h2 id="operations-title">How is each space<br /><span>being used?</span></h2>
+              <p>Arcalogix can link sensor readings to model locations through AWS IoT Core. Select a numbered zone to compare example occupancy, temperature and humidity readings.</p>
             </div>
           </div>
           <RoomExplorer />
           <div className={styles.note}>
-            <p>Studio 04 uses simulated readings. Live data requires a configured device connection.</p>
+            <p>The zones and readings are illustrative. Live data requires a configured device connection.</p>
             <ContactButton className={sim.textLink} interest="Digital twins and IoT">Discuss IoT integration <span aria-hidden="true">↗︎</span></ContactButton>
           </div>
         </div>
@@ -79,11 +79,11 @@ export default function AxSuitePage() {
       <section id="files" className={`page-shell ${styles.split}`} aria-labelledby="files-title">
         <div className="section-heading" data-scroll-reveal>
           <p className="eyebrow">03 / SAMPLE PROJECT FILES</p>
-          <h2 id="files-title">Take a closer look<br /><span>at Studio 04.</span></h2>
-          <p className="section-lede">Download the sample files to compare the 3D layout with the plan and room data.</p>
+          <h2 id="files-title">Take a closer look<br /><span>at the office SIM.</span></h2>
+          <p className="section-lede">These files show revision 177 of the published model. The interactive viewer may show a newer revision.</p>
         </div>
         <div className={styles.files} data-scroll-reveal>
-          {files.map(([type, file, label, summary]) => <a key={file} href={`/axsuite/${file}`} download>
+          {files.map(([type, file, label, summary]) => <a key={file} href={`/sim177/${file}`} download>
             <span>{type}</span>
             <div><strong>{label}</strong><p>{summary}</p></div>
             <svg aria-label="Download" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>

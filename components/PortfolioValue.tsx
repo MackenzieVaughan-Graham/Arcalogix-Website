@@ -33,8 +33,8 @@ export default function PortfolioValue() {
             <div className={styles.sceneCanvas}>
               <div className={styles.modelBackdrop}>
                 <Image
-                  src="/images/common-foundation-model.png"
-                  alt="Architectural 3D Spatial Intelligence Model emerging from a building floor plan"
+                  src="/sim177/office.webp"
+                  alt="Office SIM with two wings and rows of desks along the windows"
                   fill
                   sizes="(max-width: 680px) 100vw, (max-width: 1100px) 90vw, 1200px"
                   className={styles.modelImage}

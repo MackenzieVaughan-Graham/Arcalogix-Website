@@ -18,9 +18,7 @@ export default function Home() {
         {/* THE PROMISE — preserve the approved enterprise positioning. */}
         <section className="hero-section simplified-hero" aria-labelledby="hero-title">
           <div className="hero-video-layer" aria-hidden="true">
-            <video className="hero-backdrop-video" autoPlay muted loop playsInline preload="metadata" poster="/images/hero-animation-poster.webp" disablePictureInPicture>
-              <source src="/video/arcalogix-spatial-hero.mp4" type="video/mp4" />
-            </video>
+            <Image src="/sim177/walk.webp" className="hero-backdrop-video" alt="" fill priority unoptimized />
           </div>
           <div className="hero-video-wash" aria-hidden="true" />
           <div className="page-shell hero-inner">
@@ -31,10 +29,10 @@ export default function Home() {
               <a href="#value" className="button button-primary button-large">Explore the approach</a>
               <ContactButton className="button button-secondary button-large" interest="Portfolio strategy">Discuss your portfolio</ContactButton>
             </div>
-            <div className="hero-visual" aria-label="Illustrative spatial intelligence model representing a connected property portfolio">
+            <div className="hero-visual" aria-label="Published office SIM">
               <div className="hero-visual-topline"><span><i /> ARCALOGIX / SPATIAL INTELLIGENCE</span><span>CONNECTED SPATIAL RECORD</span></div>
               <div className="hero-main-image">
-                <Image src="/images/portfolio-model.webp" alt="Illustrative 3D commercial space representing reusable spatial information for planning and portfolio decisions" fill priority sizes="(max-width: 800px) 100vw, 1180px" />
+                <Image src="/sim177/overview.webp" alt="Office SIM with perimeter desks, central workstations and meeting areas" fill priority sizes="(max-width: 800px) 100vw, 1180px" />
               </div>
               <div className="hero-visual-bottomline"><span>PEOPLE · PLACE · POLICY</span><span>FROM PLANNING TO OPERATIONS</span></div>
             </div>

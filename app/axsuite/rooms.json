@@ -1,8 +1,62 @@
 [
-  {"number":"01","name":"Meeting room","seats":8,"people":6,"temperature":22.4,"area":27,"x":21,"y":26,"note":"Six people are meeting here. Two seats are still free, but a second team would need another room."},
-  {"number":"02","name":"Private office A","seats":2,"people":1,"temperature":21.5,"area":13.5,"x":47,"y":26,"note":"One person is using this office. The second seat is a guest chair, so it does not count as another workstation."},
-  {"number":"03","name":"Private office B","seats":2,"people":0,"temperature":21.3,"area":13.5,"x":64,"y":26,"note":"The office is empty at this moment. Check bookings and usage over time before reassigning it."},
-  {"number":"04","name":"Kitchen","seats":3,"people":2,"temperature":23.1,"area":18,"x":85,"y":26,"note":"Two people are at the counter. Compare readings during lunch with quieter periods to plan shared amenities."},
-  {"number":"05","name":"Open office","seats":12,"people":9,"temperature":22.0,"area":56.54,"x":33,"y":70,"note":"Nine desks are in use. Three more people could sit here today. Compare peak days before changing the desk count."},
-  {"number":"06","name":"Lounge","seats":5,"people":3,"temperature":21.8,"area":31.46,"x":81,"y":70,"note":"Three people are using the lounge. Track informal seating separately from assigned desks when reviewing capacity."}
+  {
+    "number": "01",
+    "name": "Window desks",
+    "x": 10.446,
+    "y": 11.25,
+    "people": 3,
+    "temperature": 22.7,
+    "humidity": 43,
+    "note": "Compare morning and afternoon temperatures at these desks with readings farther from the windows."
+  },
+  {
+    "number": "02",
+    "name": "Central desks",
+    "x": 39.821,
+    "y": 32.969,
+    "people": 8,
+    "temperature": 21.9,
+    "humidity": 44,
+    "note": "Check how often the central workstations fill up before assigning more desks to this team."
+  },
+  {
+    "number": "03",
+    "name": "Meeting tables",
+    "x": 66.696,
+    "y": 28.75,
+    "people": 5,
+    "temperature": 22.5,
+    "humidity": 46,
+    "note": "Compare use of these two tables with the larger shared space to see where small groups gather."
+  },
+  {
+    "number": "04",
+    "name": "Right wing",
+    "x": 80.804,
+    "y": 40.156,
+    "people": 6,
+    "temperature": 21.8,
+    "humidity": 45,
+    "note": "Compare peak occupancy with the central desks to see how people spread out across the floor."
+  },
+  {
+    "number": "05",
+    "name": "Lounge",
+    "x": 18.839,
+    "y": 57.344,
+    "people": 2,
+    "temperature": 22.3,
+    "humidity": 42,
+    "note": "Track informal use separately so a short conversation here does not count as a desk booking."
+  },
+  {
+    "number": "06",
+    "name": "Shared tables",
+    "x": 25.0,
+    "y": 81.875,
+    "people": 10,
+    "temperature": 22.2,
+    "humidity": 47,
+    "note": "Check when groups use the shared tables. A lunchtime peak can mean something different from all-day demand."
+  }
 ]

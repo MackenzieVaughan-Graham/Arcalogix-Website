@@ -19,28 +19,28 @@ const modelStages = [
     number: "01",
     label: "SOURCE",
     title: "Building information",
-    image: "/images/floor-plan.webp",
-    alt: "An existing floor plan used as the source for a SIM project",
+    image: "/sim177/drawing.webp",
+    alt: "Office plan derived from the published SIM",
   },
   {
     number: "02",
     label: "GEOMETRY",
     title: "Verified spatial structure",
-    image: "/images/platform-model-shell.png",
+    image: "/sim177/shell.webp",
     alt: "A three-dimensional shell model created from the source floor plan",
   },
   {
     number: "03",
     label: "CONTEXT",
     title: "Spaces with meaning",
-    image: "/images/platform-furnished-model.png",
+    image: "/sim177/office.webp",
     alt: "A furnished three-dimensional SIM showing a planned workplace",
   },
   {
     number: "04",
     label: "REUSE",
     title: "Connected intelligence",
-    image: "/images/portfolio-model.webp",
+    image: "/sim177/overview.webp",
     alt: "A connected spatial model representing portfolio intelligence",
   },
 ] as const;
@@ -74,7 +74,7 @@ export default function SimProjectPage() {
             <div className={styles.heroVisual} aria-label="A 3D SIM connects a project from planning through operation">
               <div className={styles.visualHeader}><span><i /> ARCALOGIX / SPATIAL INTELLIGENCE MODEL</span><span>ONE CONNECTED RECORD</span></div>
               <div className={styles.visualImage}>
-                <Image src="/images/common-foundation-model.png" alt="A three-dimensional workplace SIM used throughout a project" fill priority sizes="(max-width: 900px) 100vw, 52vw" />
+                <Image src="/sim177/office.webp" alt="A three-dimensional workplace SIM used throughout a project" fill priority sizes="(max-width: 900px) 100vw, 52vw" />
               </div>
               <div className={styles.visualFooter}><span>GEOMETRY</span><i /><span>IDENTITY</span><i /><span>CONTEXT</span><i /><span>REUSE</span></div>
             </div>
@@ -169,7 +169,7 @@ export default function SimProjectPage() {
         <section className={styles.portfolio} aria-labelledby="portfolio-title">
           <div className={`page-shell ${styles.portfolioGrid}`}>
             <div className={styles.portfolioVisual}>
-              <Image src="/images/portfolio-model.webp" alt="Multiple spaces connected into a portfolio intelligence platform" fill sizes="(max-width: 900px) 100vw, 52vw" />
+              <Image src="/sim177/overview.webp" alt="Office SIM showing the two wings and central work areas" fill sizes="(max-width: 900px) 100vw, 52vw" />
               <div className={styles.portfolioTag}><span>PORTFOLIO STATUS</span><strong>Connected</strong></div>
             </div>
             <div className={styles.portfolioCopy}>

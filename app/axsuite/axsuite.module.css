@@ -48,7 +48,7 @@ section.hero { padding-block: clamp(44px, min(7.5vw, 10svh), 125px); }
 .operations > div > div:first-child > p { color: #f0969f; }
 .operations > div > div:first-child > div p { color: #c2c3c9; }
 .explorer { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(345px,.9fr); align-items: center; background: #26272c; border: 1px solid #414248; border-radius: 18px; overflow: hidden; }
-.map { width: 100%; position: relative; aspect-ratio: 1400/950; background: #f5f5f6; }
+.map { width: 100%; position: relative; aspect-ratio: 7/4; background: #f5f5f6; }
 .map button { position: absolute; transform: translate(-50%,-50%); padding: 0; width: clamp(36px,3vw,46px); aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 750; box-shadow: 0 4px 16px #0003; transition: background .25s, box-shadow .25s; }
 .map button:hover, .map button[aria-pressed=true] { background: var(--red); box-shadow: 0 0 0 8px #c7192a35; }
 .map button:focus-visible { outline-color: black; }
@@ -138,7 +138,7 @@ section.hero { padding-block: clamp(44px, min(7.5vw, 10svh), 125px); }
   .track article { padding-block: 24px; }
 }
 
-/* Match the annotation coordinates to the illustration even on short screens. */
+/* Keep the full SIM view visible on short screens. */
 .stack, .inlineImage, .largeArt { container-type: size; overflow: hidden; }
 .art {
   position: absolute;
@@ -148,15 +148,6 @@ section.hero { padding-block: clamp(44px, min(7.5vw, 10svh), 125px); }
   aspect-ratio: 3/2;
 }
 .model { object-fit: contain; }
-.art > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: #252932;
-  font-size: 16px;
-  font-weight: 700;
-}
 .expand {
   display: grid;
   place-items: center;

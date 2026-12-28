@@ -14,7 +14,7 @@ const services = [
     qualifier: "PER PROJECT", price: "$0.15", unit: "/ sq ft",
     priceDetail: "Includes two iterations and the first 12 months of SIM hosting",
     inclusions: ["Your occupier standards applied to the plan", "Interactive 3D Spatial Intelligence Model", "Two-business-day standard delivery after confirmation", "12 months of SIM hosting included"],
-    image: "/images/platform-furnished-model.png", interest: "Test fits and planning", primary: true,
+    image: "/sim177/office.webp", interest: "Test fits and planning", primary: true,
   },
   {
     number: "02", label: "DESIGN + DELIVER", title: "Design & permitting",
@@ -22,7 +22,7 @@ const services = [
     qualifier: "PROFESSIONAL SERVICES FROM", price: "$75", unit: "/ hour",
     priceDetail: "Professional services priced according to project scope",
     inclusions: ["Design development and drawing coordination", "Documentation and permitting support", "Locally qualified professional sign-off where required"],
-    image: "/images/drawing-prototype.webp", interest: "Design and permitting", primary: false,
+    image: "/sim177/export.webp", interest: "Design and permitting", primary: false,
   },
   {
     number: "03", label: "HOST + COMPARE", title: "SIM hosting & portfolio context",
@@ -30,7 +30,7 @@ const services = [
     qualifier: "AFTER INCLUDED PERIOD", price: "$0.01", unit: "/ sq ft / month",
     priceDetail: "For each SIM hosted beyond its included period",
     inclusions: ["Persistent Spatial Intelligence Model records", "Consistent standards across locations", "Revisit layouts and compare planning scenarios"],
-    image: "/images/platform-model-shell.png", interest: "Portfolio intelligence", primary: false,
+    image: "/sim177/shell.webp", interest: "Portfolio intelligence", primary: false,
   },
   {
     number: "04", label: "OPERATE + CONNECT", title: "Digital twins & connected operations",
@@ -38,7 +38,7 @@ const services = [
     qualifier: "CONNECTED OPERATIONS FROM", price: "$10", unit: "/ device / month",
     priceDetail: "Expanding service; connected sensors and integrations are scoped separately",
     inclusions: ["Foundation for an operational digital twin", "Potential utilization, IoT and asset integrations", "Active SIM hosting required"],
-    image: "/images/iot-asset-diagram.svg", interest: "Digital twins and IoT", primary: false,
+    image: "/sim177/systems.webp", interest: "Digital twins and IoT", primary: false,
   },
 ];
 
