@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./SiteHeader.module.css";
@@ -57,10 +58,8 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner page-shell">
-        {/* Use native document navigation from another page to avoid Next.js
-            retaining an old homepage scroll position. On the homepage itself,
-            jump to the top immediately instead of following a smooth anchor. */}
-        <a
+        {/* Client-side links keep the shared SIM frame alive between pages. */}
+        <Link
           href="/"
           className="brand-lockup"
           aria-label="Arcalogix home"
@@ -70,13 +69,12 @@ export default function SiteHeader() {
               event.preventDefault();
               scrollToTopImmediately();
             }
-            // From /about or another route, allow native navigation to /.
           }}
         >
           <Image src="/images/arcalogix-logo.webp" alt="Arcalogix" width={149} height={38} priority />
           <span className="brand-separator" aria-hidden="true" />
           <span className="brand-descriptor">SPATIAL INTELLIGENCE PLATFORM</span>
-        </a>
+        </Link>
         <nav className={`header-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Primary navigation" id="primary-navigation">
           <div className={styles.explore} ref={exploreRef}>
             <button
@@ -91,13 +89,11 @@ export default function SiteHeader() {
             <div id="explore-navigation" className={`${styles.exploreMenu} ${exploreOpen ? styles.exploreMenuOpen : ""}`}>
               <span>EXPLORE ARCALOGIX</span>
               {exploreLinks.map((link) => (
-                <a key={link.href} href={link.href} onClick={closeNavigation}>{link.label}<i aria-hidden="true">→</i></a>
+                <Link key={link.href} href={link.href} onClick={closeNavigation}>{link.label}<i aria-hidden="true">→</i></Link>
               ))}
             </div>
           </div>
-          {/* Native navigation prevents the browser from restoring a previous
-              scroll position on this long-form page. */}
-          <a
+          <Link
             href="/sim-project"
             aria-current={pathname === "/sim-project" ? "page" : undefined}
             onClick={(event) => {
@@ -109,8 +105,8 @@ export default function SiteHeader() {
             }}
           >
             SIM Project
-          </a>
-          <a
+          </Link>
+          <Link
             href="/axsuite"
             aria-current={pathname === "/axsuite" ? "page" : undefined}
             onClick={(event) => {
@@ -122,9 +118,8 @@ export default function SiteHeader() {
             }}
           >
             AxSuite
-          </a>
-          {/* Native page link deliberately bypasses Next.js client-side scroll restoration. */}
-          <a
+          </Link>
+          <Link
             href="/about"
             aria-current={pathname === "/about" ? "page" : undefined}
             onClick={(event) => {
@@ -135,11 +130,10 @@ export default function SiteHeader() {
                 event.preventDefault();
                 scrollToTopImmediately();
               }
-              // Otherwise allow the browser's ordinary navigation to /about.
             }}
           >
             About Us
-          </a>
+          </Link>
           {/* On phones, Submit comes first, followed by Sign In. */}
           <a className="button button-primary mobile-nav-cta" href="https://arcalogixdashboard.com/general-submit-project" target="_blank" rel="noopener noreferrer" onClick={closeNavigation}>Submit a new project</a>
           <a

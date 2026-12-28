@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { SIMSlot, embedUrl } from "@/components/SiteSIM";
 import styles from "./axsuite.module.css";
 import type { SceneControls } from "./scene";
 
@@ -14,47 +15,16 @@ const views = [
 
 export type View = typeof views[number]["id"];
 
-// Use the read-only link or iframe from AxSuite Settings > Embed SIM.
-// Only extract the HTTPS URL. Never inject the supplied HTML into the page.
-function publishedModel(value?: string) {
-  const input = value?.trim();
-  if (!input) return null;
-  const source = /^<iframe\b/i.test(input)
-    ? input.match(/\ssrc\s*=\s*(["'])(.*?)\1/i)?.[2]
-    : input;
-  if (!source || !/^https:\/\//i.test(source) || /[\s<>"`]/.test(source)) return null;
-  try {
-    const url = new URL(source.replace(/&amp;/gi, "&"));
-    return url.username || url.password ? null : url.href;
-  } catch {
-    return null;
-  }
-}
-
 export default function OfficeViewer() {
-  const url = publishedModel(process.env.NEXT_PUBLIC_AXSUITE_EMBED_URL);
+  const url = embedUrl;
   if (!url) return <StudioViewer />;
 
   return (
-    <div className={styles.viewer}>
+    <div className={`${styles.viewer} ${styles.embedded}`}>
       <div className={styles.bar}>
         <span><i className="red-dot" /> AXSUITE / INTERACTIVE SIM</span>
       </div>
-      <iframe
-        title="Interactive AxSuite spatial intelligence model"
-        src={url}
-        allowFullScreen
-        allow="fullscreen"
-        referrerPolicy="strict-origin-when-cross-origin"
-        style={{
-          display: "block",
-          width: "100%",
-          height: "clamp(340px, 58svh, 660px)",
-          border: 0,
-          background: "#f5f5f6",
-          overflowAnchor: "none",
-        }}
-      />
+      <SIMSlot />
       <a className={styles.published} href={url} rel="noopener noreferrer" target="_blank">
         Open full model ↗︎
       </a>

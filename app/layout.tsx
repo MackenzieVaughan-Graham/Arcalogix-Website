@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ContactProvider } from "@/components/ContactProvider";
+import { SiteSIM } from "@/components/SiteSIM";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,9 +26,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <ContactProvider>{children}</ContactProvider>
+        <SiteSIM>
+          <ContactProvider>{children}</ContactProvider>
+        </SiteSIM>
       </body>
     </html>
   );
