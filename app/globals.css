@@ -666,3 +666,15 @@ img { max-width: 100%; }
 @media (max-width: 950px), (max-height: 520px) {
   .services-scroll-progress { display: none; }
 }
+
+/* The four-link navigation must fit alongside both account actions. */
+.header-nav > a[aria-current="page"] { color: var(--red); }
+@media (min-width: 1151px) and (max-width: 1240px) {
+  .brand-descriptor, .brand-separator { display: none; }
+}
+@media (max-width: 900px) {
+  .header-nav.nav-open { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+}
+@media (max-width: 680px) {
+  .header-nav.nav-open > a.mobile-nav-cta { color: #fff; margin-bottom: 10px; }
+}

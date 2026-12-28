@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 const MAX_BODY_BYTES = 16000;
 const allowedInterests = new Set([
   "Portfolio strategy",
+  "AxSuite demo",
   "Test fits and planning",
   "Design and permitting",
   "Portfolio intelligence",

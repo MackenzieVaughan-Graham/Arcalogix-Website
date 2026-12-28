@@ -213,6 +213,7 @@ export default function SimProjectPage() {
               <Link href="/#ecosystem">Who it connects</Link>
               <Link href="/#services">Services</Link>
               <Link href="/sim-project">View a SIM Project</Link>
+              <Link href="/axsuite">AxSuite</Link>
               <Link href="/about">About Us</Link>
               <a href="mailto:sales@arcalogix.com">Contact</a>
               <Link href="/privacy">Privacy</Link>

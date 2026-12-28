@@ -248,6 +248,7 @@ export default function AboutPage() {
             <div>
               <Link href="/">Home</Link>
               <Link href="/sim-project">View a SIM Project</Link>
+              <Link href="/axsuite">AxSuite</Link>
               <Link href="/about" scroll={false}>About</Link>
               <a href={destinations.openArcade} target="_blank" rel="noopener noreferrer">openArcade</a>
               <Link href="/privacy">Privacy</Link>

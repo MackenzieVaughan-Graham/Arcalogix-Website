@@ -8,6 +8,7 @@ export default function ScrollEnhancer() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches || !("IntersectionObserver" in window)) return;
     const elements = document.querySelectorAll<HTMLElement>([
+      "[data-scroll-reveal]",
       ".hero-visual",
       ".journey-heading",
       ".simplified-final-cta .final-cta-inner",

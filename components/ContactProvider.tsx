@@ -162,9 +162,19 @@ export function ContactProvider({ children }: { children: ReactNode }) {
               </div>
             ) : (
               <>
-                <p className="eyebrow">LET&apos;S TALK PORTFOLIOS</p>
-                <h2 id="contact-dialog-title">What are you planning next?</h2>
-                <p className="dialog-intro">Tell us a little about your spaces. We&apos;ll follow up to discuss the right starting point.</p>
+                {interest === "AxSuite demo" ? (
+                  <>
+                    <p className="eyebrow">AXSUITE DEMO</p>
+                    <h2 id="contact-dialog-title">What would you like to see?</h2>
+                    <p className="dialog-intro">Tell us about your project and our team will follow up to arrange a walkthrough.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="eyebrow">LET&apos;S TALK PORTFOLIOS</p>
+                    <h2 id="contact-dialog-title">What are you planning next?</h2>
+                    <p className="dialog-intro">Tell us a little about your spaces. We&apos;ll follow up to discuss the right starting point.</p>
+                  </>
+                )}
                 <form className="contact-form" onSubmit={submit}>
                   <div className="form-two">
                     <label>Full name<input ref={nameRef} name="fullName" required minLength={2} maxLength={120} autoComplete="name" placeholder="Your name" /></label>
@@ -196,6 +206,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
                     <label>Primary interest
                       <select name="interest" value={interest} onChange={(e) => setInterest(e.target.value)} required>
                         <option>Portfolio strategy</option>
+                        <option>AxSuite demo</option>
                         <option>Test fits and planning</option>
                         <option>Design and permitting</option>
                         <option>Portfolio intelligence</option>

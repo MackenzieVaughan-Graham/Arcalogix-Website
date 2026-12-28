@@ -110,6 +110,19 @@ export default function SiteHeader() {
           >
             SIM Project
           </a>
+          <a
+            href="/axsuite"
+            aria-current={pathname === "/axsuite" ? "page" : undefined}
+            onClick={(event) => {
+              closeNavigation();
+              if (pathname === "/axsuite") {
+                event.preventDefault();
+                scrollToTopImmediately();
+              }
+            }}
+          >
+            AxSuite
+          </a>
           {/* Native page link deliberately bypasses Next.js client-side scroll restoration. */}
           <a
             href="/about"

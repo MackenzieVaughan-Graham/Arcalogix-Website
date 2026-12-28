@@ -1,0 +1,8 @@
+[
+  {"number":"01","name":"Meeting room","seats":8,"people":6,"temperature":22.4,"area":27,"x":21,"y":26,"note":"Six people are meeting here. Two seats are still free, but a second team would need another room."},
+  {"number":"02","name":"Private office A","seats":2,"people":1,"temperature":21.5,"area":13.5,"x":47,"y":26,"note":"One person is using this office. The second seat is a guest chair, so it does not count as another workstation."},
+  {"number":"03","name":"Private office B","seats":2,"people":0,"temperature":21.3,"area":13.5,"x":64,"y":26,"note":"The office is empty at this moment. Check bookings and usage over time before reassigning it."},
+  {"number":"04","name":"Kitchen","seats":3,"people":2,"temperature":23.1,"area":18,"x":85,"y":26,"note":"Two people are at the counter. Compare readings during lunch with quieter periods to plan shared amenities."},
+  {"number":"05","name":"Open office","seats":12,"people":9,"temperature":22.0,"area":56.54,"x":33,"y":70,"note":"Nine desks are in use. Three more people could sit here today. Compare peak days before changing the desk count."},
+  {"number":"06","name":"Lounge","seats":5,"people":3,"temperature":21.8,"area":31.46,"x":81,"y":70,"note":"Three people are using the lounge. Track informal seating separately from assigned desks when reviewing capacity."}
+]
