@@ -36,8 +36,8 @@ section.hero { padding-block: clamp(44px, min(7.5vw, 10svh), 125px); }
 .track { z-index: 2; }
 .track article { display: grid; align-items: center; min-height: var(--height); padding: 46px 0; }
 .track .card { width: 100%; max-width: 535px; }
-.sticky { position: sticky; top: var(--header-height); height: var(--height); display: grid; align-items: center; align-self: start; }
-.word { position: absolute; top: 3%; right: 0; width: var(--page); text-align: center; display: flex; justify-content: center; min-width: min(91.5vw,1460px); color: rgba(199,25,42,.115); font-size: min(16vw,24vh,248px); font-weight: 830; line-height: .78; letter-spacing: -.085em; animation: enter .55s ease both; }
+.sticky { position: sticky; z-index: 3; top: var(--header-height); height: var(--height); display: grid; align-items: center; align-self: start; }
+.word { position: absolute; z-index: 1; pointer-events: none; user-select: none; top: 3%; right: 0; width: var(--page); text-align: center; display: flex; justify-content: center; min-width: min(91.5vw,1460px); color: rgba(199,25,42,.115); font-size: min(16vw,24vh,248px); font-weight: 830; line-height: .78; letter-spacing: -.085em; animation: enter .55s ease both; }
 .frame { position: relative; margin-top: min(8vh,75px); }
 .stack, .inlineImage { position: relative; width: 100%; aspect-ratio: 1.5; max-height: 51vh; background: #f7f7f8; }
 .inlineImage { display: none; }
